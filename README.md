@@ -4,7 +4,7 @@ Makes the graph paper a physics practical needs, in millimetres so what is on th
 screen is what comes out of the printer: the sheet size, the smallest square, the
 heavy lines, where the axes sit, and what each heavy square is worth.
 
-Live page: (filled in when it is published)
+Live page: <https://amerkarim8.github.io/Amer-Karim-Graph-Paper-Maker/>
 
 ## What it does
 
