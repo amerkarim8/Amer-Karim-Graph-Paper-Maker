@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-graph-paper-maker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Printable graph paper with the axes and numbering a physics practical needs, by Amer Karim",
+  "type": "commonjs",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Amer Karim"
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — Graph Paper Maker</title>
+<style>
+:root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:26px 20px 8px;max-width:1000px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+header p{color:var(--dim);margin:0;font-size:14px}
+main{max-width:1000px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:16px;margin:0 0 4px}
+.hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
+input,select{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:110px}
+button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+button.ghost{background:#20242f;color:var(--txt);font-weight:500}
+#sheet{background:#fff;border-radius:8px;overflow:auto;padding:10px;display:flex;justify-content:center}
+#sheet svg{max-width:100%;height:auto;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.err{color:#ff8a8a}
+.out{margin-top:12px;font-size:15px}
+footer{max-width:1000px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
+@media print {
+  body{background:#fff;color:#000}
+  header,main .card:first-child,footer,#sheet{box-shadow:none}
+  main .card:not(.printme){display:none}
+  #sheet{padding:0;border-radius:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Graph Paper Maker</h1>
+  <p>Make the graph paper a physics practical needs: the right size sheet, the right smallest square, the axes where you want them, and the numbers counting from your origin. Then print it. Built by Amer Karim.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>The sheet</h2>
+    <div class="row">
+      <label>Width (mm)<input id="w" type="number" value="180" min="20" max="400"></label>
+      <label>Height (mm)<input id="h" type="number" value="240" min="20" max="400"></label>
+      <label>Smallest square (mm)<select id="minor"><option value="1">1 mm</option><option value="2" selected>2 mm</option><option value="5">5 mm</option><option value="10">10 mm</option></select></label>
+      <label>Heavy line every<input id="major" type="number" value="10" min="1"></label>
+    </div>
+    <div class="row">
+      <label>Y axis from the left (mm)<input id="ox" type="number" value="30" min="0"></label>
+      <label>X axis from the bottom (mm)<input id="oy" type="number" value="30" min="0"></label>
+      <label>Each heavy square is<input id="sx" type="number" value="10" min="1"></label>
+      <label>units on x, and<input id="sy" type="number" value="10" min="1"></label>
+      <label>on y</label>
+    </div>
+    <div class="row">
+      <button id="btnGo">Draw it</button>
+      <button class="ghost" id="btnPrint">Print</button>
+      <button class="ghost" id="btnSvg">Download the SVG</button>
+    </div>
+    <div class="out" id="out"></div>
+  </section>
+  <section class="card printme">
+    <div id="sheet"></div>
+  </section>
+</main>
+<footer>Amer Karim · graph paper maker · millimetres, so what you see is what prints.</footer>
+<script src="lib.js"></script>
+<script>
+function $(id){ return document.getElementById(id); }
+function opts(){
+  return {
+    widthMm: Number($('w').value), heightMm: Number($('h').value),
+    minorMm: Number($('minor').value), majorMm: Number($('major').value),
+    originX: Number($('ox').value), originY: Number($('oy').value),
+    stepX: Number($('sx').value), stepY: Number($('sy').value)
+  };
+}
+function draw(){
+  var s = PaperLib.sheet(opts());
+  if (!s.ok) { $('out').innerHTML = '<span class="err">' + s.reason + '</span>'; $('sheet').innerHTML = ''; return null; }
+  var svg = PaperLib.toSvg(s);
+  $('sheet').innerHTML = svg;
+  $('out').textContent = s.widthMm + ' mm by ' + s.heightMm + ' mm, ' + s.minor + ' mm squares, heavy lines every ' + s.major + ' mm, numbers ' + s.stepX + ' per heavy square on x and ' + s.stepY + ' on y.';
+  return svg;
+}
+$('btnGo').onclick = draw;
+$('btnPrint').onclick = function(){ draw(); window.print(); };
+$('btnSvg').onclick = function(){
+  var svg = draw();
+  if (!svg) return;
+  var a = document.createElement('a');
+  a.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  a.download = 'graph-paper.svg';
+  a.click();
+};
+draw();
+</script>
+</body>
+</html>
