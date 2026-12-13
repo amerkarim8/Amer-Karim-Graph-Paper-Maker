@@ -33,7 +33,7 @@ test("bad paper is refused with a reason", () => {
   assert.equal(G.sheet({ widthMm: 0 }).ok, false);
   assert.equal(G.sheet({ widthMm: 900 }).ok, false);
   assert.equal(G.sheet({ minorMm: 0 }).ok, false);
-  assert.match(G.sheet({ minorMm: 3, majorMm: 10 }).reason, /whole number of small squares/);
+  assert.match(G.sheet({ minorMm: 3, majorMm: 10 }).reason, /عددًا صحيحًا من المربعات الصغيرة/);
   assert.equal(G.sheet({ minorMm: 5, majorMm: 2 }).ok, false, "heavy lines closer than the squares");
   assert.equal(G.sheet({ originX: 500, widthMm: 100 }).ok, false);
   assert.equal(G.sheet({ stepX: 0 }).ok, false);

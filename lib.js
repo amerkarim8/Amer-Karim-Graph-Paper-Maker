@@ -17,14 +17,14 @@
     var originY = fin(opts.originY) ? opts.originY : 0; // where the x axis sits, in mm from the bottom
     var stepX = fin(opts.stepX) ? opts.stepX : 10;      // units per major square on x
     var stepY = fin(opts.stepY) ? opts.stepY : 10;
-    if (!(widthMm > 0 && widthMm <= 500)) return { ok: false, reason: 'The width must be between 0 and 500 mm.' };
-    if (!(heightMm > 0 && heightMm <= 500)) return { ok: false, reason: 'The height must be between 0 and 500 mm.' };
-    if (!(minor > 0) || minor > 20) return { ok: false, reason: 'The smallest square must be between 0 and 20 mm.' };
-    if (!(major > 0) || major > 100) return { ok: false, reason: 'The heavy line spacing must be between 0 and 100 mm.' };
-    if (major < minor) return { ok: false, reason: 'The heavy lines cannot be closer together than the small squares.' };
-    if (Math.abs(major / minor - Math.round(major / minor)) > 1e-9) return { ok: false, reason: 'The heavy line spacing must be a whole number of small squares.' };
-    if (originX < 0 || originX > widthMm || originY < 0 || originY > heightMm) return { ok: false, reason: 'The axes have to sit inside the sheet.' };
-    if (!(stepX > 0) || !(stepY > 0)) return { ok: false, reason: 'The numbers on the axes must go up by more than zero.' };
+    if (!(widthMm > 0 && widthMm <= 500)) return { ok: false, reason: 'العرض يجب أن يكون بين 0 و 500 مم.' };
+    if (!(heightMm > 0 && heightMm <= 500)) return { ok: false, reason: 'الارتفاع يجب أن يكون بين 0 و 500 مم.' };
+    if (!(minor > 0) || minor > 20) return { ok: false, reason: 'أصغر مربع يجب أن يكون بين 0 و 20 مم.' };
+    if (!(major > 0) || major > 100) return { ok: false, reason: 'تباعد الخطوط العريضة يجب أن يكون بين 0 و 100 مم.' };
+    if (major < minor) return { ok: false, reason: 'لا تكون الخطوط العريضة أقرب من المربعات الصغيرة.' };
+    if (Math.abs(major / minor - Math.round(major / minor)) > 1e-9) return { ok: false, reason: 'تباعد الخطوط العريضة يجب أن يكون عددًا صحيحًا من المربعات الصغيرة.' };
+    if (originX < 0 || originX > widthMm || originY < 0 || originY > heightMm) return { ok: false, reason: 'المحاور يجب أن تكون داخل الورقة.' };
+    if (!(stepX > 0) || !(stepY > 0)) return { ok: false, reason: 'أرقام المحاور يجب أن تزيد بأكثر من صفر.' };
 
     var minorLines = [], majorLines = [], i;
     for (i = 0; i <= widthMm + 1e-9; i += minor) minorLines.push({ x: Math.round(i * 1000) / 1000 });

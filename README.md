@@ -1,5 +1,8 @@
 # Amer Karim — Graph Paper Maker
 
+The page is Arabic throughout: heading, labels, the sheet summary and every refusal message. Axis names and
+numbers stay Latin, inside left-to-right spans.
+
 Makes the graph paper a physics practical needs, in millimetres so what is on the
 screen is what comes out of the printer: the sheet size, the smallest square, the
 heavy lines, where the axes sit, and what each heavy square is worth.

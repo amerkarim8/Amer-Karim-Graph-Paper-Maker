@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amer Karim — Graph Paper Maker</title>
+<title>عامر كريم — صانع ورق الرسم البياني | Amer Karim</title>
 <style>
 :root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
 *{box-sizing:border-box}
@@ -35,29 +35,29 @@ footer{max-width:1000px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-
 </head>
 <body>
 <header>
-  <h1>Graph Paper Maker</h1>
-  <p>Make the graph paper a physics practical needs: the right size sheet, the right smallest square, the axes where you want them, and the numbers counting from your origin. Then print it. Built by Amer Karim.</p>
+  <h1>صانع ورق الرسم البياني</h1>
+  <p>اصنع ورق الرسم الذي يحتاجه عملي الفيزياء: مقاس الورقة المناسب، وأصغر مربع مناسب، والمحاور حيث تريدها، والأرقام تبدأ من نقطة أصلك. ثم اطبعه. إعداد المهندس عامر كريم.</p>
 </header>
 <main>
   <section class="card">
-    <h2>The sheet</h2>
+    <h2>الورقة</h2>
     <div class="row">
-      <label>Width (mm)<input id="w" type="number" value="180" min="20" max="400"></label>
-      <label>Height (mm)<input id="h" type="number" value="240" min="20" max="400"></label>
-      <label>Smallest square (mm)<select id="minor"><option value="1">1 mm</option><option value="2" selected>2 mm</option><option value="5">5 mm</option><option value="10">10 mm</option></select></label>
-      <label>Heavy line every<input id="major" type="number" value="10" min="1"></label>
+      <label>العرض (مم)<input id="w" type="number" value="180" min="20" max="400"></label>
+      <label>الارتفاع (مم)<input id="h" type="number" value="240" min="20" max="400"></label>
+      <label>أصغر مربع (مم)<select id="minor"><option value="1">1 مم</option><option value="2" selected>2 مم</option><option value="5">5 مم</option><option value="10">10 مم</option></select></label>
+      <label>خط عريض كل<input id="major" type="number" value="10" min="1"></label>
     </div>
     <div class="row">
-      <label>Y axis from the left (mm)<input id="ox" type="number" value="30" min="0"></label>
-      <label>X axis from the bottom (mm)<input id="oy" type="number" value="30" min="0"></label>
-      <label>Each heavy square is<input id="sx" type="number" value="10" min="1"></label>
-      <label>units on x, and<input id="sy" type="number" value="10" min="1"></label>
-      <label>on y</label>
+      <label>المحور <span class="ltr">y</span> من اليسار (مم)<input id="ox" type="number" value="30" min="0"></label>
+      <label>المحور <span class="ltr">x</span> من الأسفل (مم)<input id="oy" type="number" value="30" min="0"></label>
+      <label>كل مربع عريض يساوي<input id="sx" type="number" value="10" min="1"></label>
+      <label>وحدة على <span class="ltr">x</span>، و<input id="sy" type="number" value="10" min="1"></label>
+      <label>على <span class="ltr">y</span></label>
     </div>
     <div class="row">
-      <button id="btnGo">Draw it</button>
-      <button class="ghost" id="btnPrint">Print</button>
-      <button class="ghost" id="btnSvg">Download the SVG</button>
+      <button id="btnGo">ارسم الورقة</button>
+      <button class="ghost" id="btnPrint">اطبع</button>
+      <button class="ghost" id="btnSvg">نزّل ملف SVG</button>
     </div>
     <div class="out" id="out"></div>
   </section>
@@ -65,7 +65,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-
     <div id="sheet"></div>
   </section>
 </main>
-<footer>Amer Karim · graph paper maker · millimetres, so what you see is what prints.</footer>
+<footer>المهندس عامر كريم · <span class="ltr">Amer Karim</span> · صانع ورق الرسم البياني · بالمليمتر، فما تراه هو ما يُطبع.</footer>
 <script src="lib.js"></script>
 <script>
 function $(id){ return document.getElementById(id); }
@@ -82,7 +82,7 @@ function draw(){
   if (!s.ok) { $('out').innerHTML = '<span class="err">' + s.reason + '</span>'; $('sheet').innerHTML = ''; return null; }
   var svg = PaperLib.toSvg(s);
   $('sheet').innerHTML = svg;
-  $('out').textContent = s.widthMm + ' mm by ' + s.heightMm + ' mm, ' + s.minor + ' mm squares, heavy lines every ' + s.major + ' mm, numbers ' + s.stepX + ' per heavy square on x and ' + s.stepY + ' on y.';
+  $('out').textContent = s.widthMm + ' مم × ' + s.heightMm + ' مم، مربعات ' + s.minor + ' مم، وخطوط عريضة كل ' + s.major + ' مم، والأرقام ' + s.stepX + ' لكل مربع عريض على x و ' + s.stepY + ' على y.';
   return svg;
 }
 $('btnGo').onclick = draw;
